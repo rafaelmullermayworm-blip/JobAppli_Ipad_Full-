@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Job Applier – iPad (HTML Único)</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; padding: 0; background: #f5f5f5; }
+    h1 { color: #003366; }
+    textarea, input { width: 100%; margin-bottom: 10px; padding: 8px; }
+    button { padding: 10px 20px; background: #003366; color: white; border: none; cursor: pointer; border-radius: 4px; }
+    button:hover { background: #0055aa; }
+    .card { background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body>
+  <h1>Job Applier – iPad</h1>
+  <div class="card">
+    <h3>1. Cole seu CV (texto)</h3>
+    <textarea id="cv" rows="6" placeholder="Cole aqui seu CV..."></textarea>
+  </div>
+  <div class="card">
+    <h3>2. Descrição da Vaga</h3>
+    <input id="company" placeholder="Empresa" />
+    <input id="title" placeholder="Título da Vaga" />
+    <input id="location" placeholder="Local da Vaga" />
+    <input id="mode" placeholder="Modelo de Trabalho (Remote/Hybrid/On-site)" />
+    <textarea id="desc" rows="8" placeholder="Cole aqui a descrição da vaga..."></textarea>
+  </div>
+  <div class="card">
+    <button onclick="analisar()">Analisar Vaga</button>
+    <p id="resultado"></p>
+  </div>
+
+<script>
+function analisar() {
+  const cv = document.getElementById('cv').value.toLowerCase();
+  const job = document.getElementById('desc').value.toLowerCase();
+  let score = 0;
+
+  // simples análise por keywords
+  const aviationKeywords = ["aviation","engine","mro","faa","aircraft","airlines"];
+  const procurementKeywords = ["procurement","supplier","sourcing","negotiation"];
+  const pmKeywords = ["project","schedule","budget","risk","stakeholder"];
+
+  aviationKeywords.forEach(k => { if (job.includes(k) && cv.includes(k)) score += 0.3; });
+  procurementKeywords.forEach(k => { if (job.includes(k) && cv.includes(k)) score += 0.2; });
+  pmKeywords.forEach(k => { if (job.includes(k) && cv.includes(k)) score += 0.1; });
+
+  if (score > 1) score = 1;
+  document.getElementById('resultado').innerText = "Score de Aderência: " + score.toFixed(2);
+}
+</script>
+</body>
+</html>
